@@ -1,0 +1,39 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+dist-ssr/
+.vite/
+
+# env & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+*.session
+*.session-journal
+*.pyc
+
+# python
+__pycache__/
+.venv/
+venv/
+*.egg-info/
+
+# tooling & OS
+.vercel/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+coverage/
+
+# локальные артефакты проверки интерфейса
+.screens/
+.piptmp/
+.logs/

@@ -1,0 +1,324 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  Палитра: значения по умолчанию (тёмная тема для обычных браузеров)  */
+/*  В Telegram переменные перезаписываются из themeParams.             */
+/* ------------------------------------------------------------------ */
+:root {
+  --tg-bg: #08080c;
+  --tg-text: #f6f2e9;
+  --tg-hint: #9a938a;
+  --tg-link: #f5b544;
+  --tg-button: #f5b544;
+  --tg-button-text: #1a1305;
+
+  --accent: #f5b544;
+  --accent-text: #f5b544;
+  --accent-strong: #ffcf72;
+  --accent-ink: #1a1305;
+
+  --card: color-mix(in srgb, var(--tg-text) 7%, var(--tg-bg));
+  --card-strong: color-mix(in srgb, var(--tg-text) 11%, var(--tg-bg));
+  --line: color-mix(in srgb, var(--tg-text) 13%, transparent);
+  --line-strong: color-mix(in srgb, var(--tg-text) 22%, transparent);
+  --shadow-color: rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+}
+
+html[data-telegram-scheme='light'] {
+  color-scheme: light;
+  --shadow-color: rgba(40, 30, 10, 0.18);
+  --accent: #c9821c;
+  --accent-text: #8a5a12;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-tg-bg font-sans text-tg-text antialiased;
+    background-image:
+      radial-gradient(90rem 50rem at 12% -12%, rgba(245, 181, 68, 0.16), transparent 60%),
+      radial-gradient(70rem 45rem at 92% 4%, rgba(120, 96, 255, 0.12), transparent 62%),
+      radial-gradient(60rem 40rem at 50% 112%, rgba(245, 181, 68, 0.08), transparent 65%);
+    background-attachment: fixed;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: rgba(245, 181, 68, 0.28);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .surface {
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background-color: var(--card);
+    backdrop-filter: blur(12px);
+  }
+
+  .surface-strong {
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    background-color: var(--card-strong);
+    backdrop-filter: blur(16px);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3.25rem;
+    padding: 0.85rem 1.25rem;
+    border-radius: 1rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    transition:
+      transform 140ms ease,
+      filter 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .btn:active {
+    transform: scale(0.975);
+  }
+
+  .btn:disabled {
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .btn-primary {
+    color: var(--accent-ink);
+    background-image: linear-gradient(160deg, #ffd57f 0%, #f3ae33 55%, #e79a1c 100%);
+    box-shadow:
+      0 18px 38px -18px rgba(245, 181, 68, 0.85),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.04);
+  }
+
+  .btn-secondary {
+    color: var(--tg-text);
+    background-color: var(--card-strong);
+    border: 1px solid var(--line-strong);
+  }
+
+  .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--tg-text) 15%, var(--tg-bg));
+  }
+
+  .btn-quiet {
+    color: var(--tg-hint);
+    background: transparent;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background-color: color-mix(in srgb, var(--tg-text) 6%, transparent);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tg-hint);
+  }
+
+  .label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tg-hint);
+  }
+
+  .select {
+    appearance: none;
+    width: 100%;
+    border-radius: 0.9rem;
+    border: 1px solid var(--line);
+    background-color: var(--card-strong);
+    color: var(--tg-text);
+    padding: 0.8rem 2.1rem 0.8rem 0.95rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a938a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+  }
+
+  .select:focus-visible {
+    border-color: var(--accent);
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .noise {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Таймлайн: ползунок с шагом в один месяц                            */
+/* ------------------------------------------------------------------ */
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.75rem;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--range-progress, 0%),
+    color-mix(in srgb, var(--tg-text) 14%, transparent) var(--range-progress, 0%),
+    color-mix(in srgb, var(--tg-text) 14%, transparent) 100%
+  );
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.55rem;
+  border-radius: 999px;
+  background: #fffaf0;
+  border: 3px solid var(--accent);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 0 6px rgba(245, 181, 68, 0.14);
+  transition: transform 120ms ease;
+}
+
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.08);
+}
+
+.range::-moz-range-track {
+  height: 0.65rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tg-text) 14%, transparent);
+}
+
+.range::-moz-range-progress {
+  height: 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.range::-moz-range-thumb {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  background: #fffaf0;
+  border: 3px solid var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 8px rgba(245, 181, 68, 0.28);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Мелкие анимации                                                   */
+/* ------------------------------------------------------------------ */
+@keyframes score-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-130%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-12deg);
+  }
+}
+
+.score-rise {
+  animation: score-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
