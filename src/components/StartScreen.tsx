@@ -8,6 +8,7 @@ import {
 } from '../lib/date'
 import { ArrowRightIcon, SparkIcon } from './icons'
 import { GITHUB_REPO_URL } from '../lib/links'
+import { SupportLink } from './SupportLink'
 
 interface StartScreenProps {
   avatars: AvatarRecord[]
@@ -165,6 +166,7 @@ export function StartScreen({
         >
           ⭐ Поставить звезду на GitHub
         </a>
+        <SupportLink />
       </div>
     </main>
   )

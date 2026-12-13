@@ -69,6 +69,9 @@ npm run build      # dist/
 cp .env.example .env
 ```
 
+Необязательно: `VITE_DONATE_URL` — ссылка на DonationAlerts, Boosty или ЮMoney.
+Если она задана, в футере появляется кнопка «☕ Поддержать проект»; если пуста — её нет.
+
 3. Один раз сгенерируй строку сессии:
 
 ```bash

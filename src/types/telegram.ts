@@ -54,6 +54,7 @@ export interface TelegramWebApp {
   offEvent(event: string, handler: () => void): void
   setHeaderColor?(color: string): void
   setBackgroundColor?(color: string): void
+  openLink?(url: string, options?: { try_instant_view?: boolean }): void
   disableVerticalSwipes?(): void
   enableClosingConfirmation?(): void
   HapticFeedback?: TelegramHapticFeedback

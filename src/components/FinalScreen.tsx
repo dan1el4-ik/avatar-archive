@@ -8,6 +8,7 @@ import { buildShareText, copyToClipboard } from '../lib/share'
 import { getPlayerName, savePlayerName, submitScore } from '../lib/leaderboard'
 import { hapticNotification } from '../lib/telegram'
 import { GITHUB_REPO_URL } from '../lib/links'
+import { SupportLink } from './SupportLink'
 import { CheckIcon, CopyIcon, ReplayIcon, SparkIcon } from './icons'
 
 interface FinalScreenProps {
@@ -191,6 +192,7 @@ export function FinalScreen({
         >
           ⭐ Понравилось? Поставь звезду на GitHub
         </a>
+        <SupportLink />
       </div>
 
       {boardOpen ? (
