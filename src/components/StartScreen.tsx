@@ -7,6 +7,7 @@ import {
   roundsLabel,
 } from '../lib/date'
 import { ArrowRightIcon, SparkIcon } from './icons'
+import { GITHUB_REPO_URL } from '../lib/links'
 
 interface StartScreenProps {
   avatars: AvatarRecord[]
@@ -156,6 +157,14 @@ export function StartScreen({
           {roundsLabel(Math.min(selectedRounds, available))} · без регистрации ·
           архив обновляется автоматически
         </p>
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-center text-[11px] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
+        >
+          ⭐ Поставить звезду на GitHub
+        </a>
       </div>
     </main>
   )

@@ -7,6 +7,7 @@ import { MAX_ROUND_SCORE, accuracyEmoji, percentOf, rankFor, totalScore } from '
 import { buildShareText, copyToClipboard } from '../lib/share'
 import { getPlayerName, savePlayerName, submitScore } from '../lib/leaderboard'
 import { hapticNotification } from '../lib/telegram'
+import { GITHUB_REPO_URL } from '../lib/links'
 import { CheckIcon, CopyIcon, ReplayIcon, SparkIcon } from './icons'
 
 interface FinalScreenProps {
@@ -182,6 +183,14 @@ export function FinalScreen({
         <p className="text-center text-[11px] leading-relaxed text-tg-hint">
           В карточке — счёт, эмодзи-точность по раундам и ссылка на игру.
         </p>
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="text-center text-[11px] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
+        >
+          ⭐ Понравилось? Поставь звезду на GitHub
+        </a>
       </div>
 
       {boardOpen ? (
