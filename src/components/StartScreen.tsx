@@ -1,6 +1,7 @@
 import type { AvatarRecord, TimelineBounds } from '../types'
 import { avatarUrl, newestAvatar } from '../lib/avatars'
 import {
+  formatNumber,
   formatYearRange,
   fromMonthIndex,
   photosLabel,
@@ -32,6 +33,9 @@ export function StartScreen({
   const newest = newestAvatar(avatars)
   const available = avatars.length
   const options = available >= 5 ? [...ROUND_CHOICES] : [available]
+  // «Марафон» — все фото архива. Отдельная кнопка нужна, когда это не 5 и не 10.
+  const showAll = available > 10 || (available > 5 && available < 10)
+  const allSelected = showAll && selectedRounds === available
   const years = formatYearRange(bounds.min, bounds.max)
   const distinctYears = Math.max(1, fromMonthIndex(bounds.max).year - fromMonthIndex(bounds.min).year + 1)
 
@@ -121,6 +125,31 @@ export function StartScreen({
             )
           })}
         </div>
+
+        {showAll ? (
+          <button
+            type="button"
+            aria-pressed={allSelected}
+            onClick={() => onSelectRounds(available)}
+            className={`surface mt-2.5 flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition ${
+              allSelected
+                ? 'border-amber/70 bg-amber/10 shadow-[0_0_0_1px_rgba(245,181,68,0.35)]'
+                : 'hover:border-[color:var(--line-strong)]'
+            }`}
+          >
+            <span className="flex items-baseline gap-2">
+              <span className={`tabular text-lg font-semibold ${allSelected ? 'text-accent' : ''}`}>
+                {available}
+              </span>
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-tg-hint">
+                все аватарки · марафон
+              </span>
+            </span>
+            <span className="shrink-0 text-[11px] text-tg-hint">
+              до {formatNumber(available * 1000)} очков
+            </span>
+          </button>
+        ) : null}
 
         {available < 10 ? (
           <p className="mt-2 text-xs text-tg-hint [@media(max-height:700px)]:hidden">

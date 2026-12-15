@@ -98,7 +98,8 @@ export function parseScoreBody(body) {
   const score = Number(payload.score)
 
   if (!name || !id) return null
-  if (!Number.isInteger(rounds) || rounds < 1 || rounds > 20) return null
+  // Марафон идёт по всем фото архива (сейчас их 185+), поэтому лимит щедрый.
+  if (!Number.isInteger(rounds) || rounds < 1 || rounds > 1000) return null
   if (!Number.isInteger(score) || score < 0 || score > rounds * 1000) return null
 
   return { name, id, rounds, score }

@@ -2,9 +2,7 @@
 
 **Русский** · [English](README.en.md)
 
-[![Live demo](https://img.shields.io/badge/demo-live-f5b544?style=flat-square)](https://tgpfpgame.vercel.app)
 [![Deploy with Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/dan1el4-ik/avatar-archive)
-[![Support](https://img.shields.io/badge/%E2%98%95-Support-f5b544?style=flat-square)](https://www.donationalerts.com/r/dan1el4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **English:** A TimeGuessr-style game for Telegram profile photos — look at an avatar and guess
@@ -26,7 +24,7 @@ avatar sync via GitHub Actions, optional Redis leaderboard, one-click deploy on 
 
 ## Возможности
 
-- 🎯 **5 или 10 раундов** — длина сессии ограничена реальным числом фото в архиве.
+- 🎯 **5, 10 или все фото (марафон)** — длина сессии ограничена реальным числом фото в архиве.
 - 📅 **Таймлайн с шагом в месяц** + синхронизированные селекторы «месяц / год».
 - 🖼 **Фото без обрезки лица**: картинка вписывается целиком, а фон размывается.
 - 🏆 **Лидерборд** на serverless-функциях Vercel + Upstash Redis (бесплатный тариф).

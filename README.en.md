@@ -2,9 +2,7 @@
 
 [Русский](README.md) · **English**
 
-[![Live demo](https://img.shields.io/badge/demo-live-f5b544?style=flat-square)](https://tgpfpgame.vercel.app)
 [![Deploy with Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/dan1el4-ik/avatar-archive)
-[![Support](https://img.shields.io/badge/%E2%98%95-Support-f5b544?style=flat-square)](https://www.donationalerts.com/r/dan1el4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 A [TimeGuessr](https://timeguessr.com)-style game for Telegram profile photos: the site shows
@@ -22,7 +20,7 @@ your old and new avatars, and guests guess **the month and year** each one appea
 
 ## Features
 
-- 🎯 **5 or 10 rounds** — the session length is capped by the number of photos in the archive.
+- 🎯 **5, 10 or every photo (marathon mode)** — the session length is capped by the number of photos in the archive.
 - 📅 **Month-step timeline** plus synced “month / year” selectors.
 - 🖼 **No face cropping**: the photo is contained, the background is a blurred copy.
 - 🏆 **Leaderboard** on Vercel serverless functions + Upstash Redis (free tier).

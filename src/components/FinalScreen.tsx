@@ -117,7 +117,11 @@ export function FinalScreen({
           <span className="text-[11px] text-tg-hint">{formatNumber(total)} очков</span>
         </div>
 
-        <ol className="surface mt-2 divide-y divide-[color:var(--line)] overflow-hidden">
+        <ol
+          className={`surface mt-2 divide-y divide-[color:var(--line)] overflow-hidden ${
+            rounds.length > 12 ? 'scrollbar-none max-h-[55vh] overflow-y-auto' : ''
+          }`}
+        >
           {rounds.map((round) => (
             <li key={`${round.avatar.id}-${round.guessMonthIndex}`} className="flex items-center gap-3 px-3 py-2.5">
               <img
