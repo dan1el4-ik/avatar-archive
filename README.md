@@ -3,6 +3,7 @@
 **Русский** · [English](README.en.md)
 
 [![Deploy with Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/dan1el4-ik/avatar-archive)
+[![Support](https://img.shields.io/badge/%E2%98%95-Support-f5b544?style=flat-square)](https://www.donationalerts.com/c/dan1el4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 **English:** A TimeGuessr-style game for Telegram profile photos — look at an avatar and guess
