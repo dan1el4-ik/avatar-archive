@@ -1,5 +1,5 @@
 /** Публичный репозиторий-шаблон: сюда ведёт ссылка «поставь звезду». */
-export const GITHUB_REPO_URL = 'https://github.com/dan1el4-ik/avatar-archive'
+export const GITHUB_REPO_URL = 'https://github.com/dan1el44/avatar-archive'
 
 const rawDonateUrl = import.meta.env.VITE_DONATE_URL?.trim() ?? ''
 

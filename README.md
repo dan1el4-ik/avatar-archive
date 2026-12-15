@@ -2,7 +2,7 @@
 
 **Русский** · [English](README.en.md)
 
-[![Deploy with Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/dan1el4-ik/avatar-archive)
+[![Deploy with Vercel](https://img.shields.io/badge/deploy-Vercel-black?style=flat-square&logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/dan1el44/avatar-archive)
 [![Support](https://img.shields.io/badge/%E2%98%95-Support-f5b544?style=flat-square)](https://www.donationalerts.com/c/dan1el4)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
