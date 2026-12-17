@@ -10,6 +10,9 @@ A [TimeGuessr](https://timeguessr.com)-style game for Telegram profile photos: t
 your old and new avatars, and guests guess **the month and year** each one appeared on the profile.
 1000 points for an exact month, smooth decay for misses, a shared leaderboard and humorous ranks.
 
+The theme is **“Проявка” (the darkroom)**: film frames, orange LED date stamps, perforated
+timeline and a horse mascot 🐎. Fonts (Unbounded, Onest, JetBrains Mono) are bundled in the project.
+
 <p align="center">
   <img src="docs/screenshots/start.png" width="260" alt="Start screen" />
   <img src="docs/screenshots/round.png" width="260" alt="Round screen" />
@@ -29,6 +32,7 @@ your old and new avatars, and guests guess **the month and year** each one appea
 - 🌗 **Telegram theme** — colours come from `themeParams`; browsers get a dark theme.
 - 📱 **Mobile-first** and Telegram Mini App support (`ready`, `expand`, haptics).
 - 🤖 **Daily avatar sync** via GitHub Actions (Telethon StringSession).
+- 🔄 **“Refresh avatars” button** in the UI triggers a sync on demand.
 - 🚀 **One-click deploy** to Vercel.
 
 ## How it works
@@ -114,6 +118,19 @@ Add these in **Settings → Secrets and variables → Actions**:
 | `TG_STRING_SESSION` | output of `scripts/generate_session.py` |
 
 `.env` and `*.session` are never committed; secrets live only in GitHub.
+
+## Refresh button
+
+The start screen has a “Refresh avatars from Telegram” link. It calls
+`POST /api/refresh-avatars`: the function dispatches `update_avatars.yml`, and the page waits for
+new frames to appear in `avatars.json`, then updates the counters in place.
+
+For the button to work, add a Vercel (Production) env variable `GITHUB_ACTIONS_TOKEN` — a GitHub
+token with **Actions: read & write** access to the repository (fine-grained PAT or GitHub CLI
+token). Optional `GITHUB_REPO` overrides the repository (default `dan1el44/tgpfpgame`).
+Runs are limited to one per minute via Redis.
+
+Without the token the button stays on screen and honestly says “Обновление пока не подключено”.
 
 ## Leaderboard
 

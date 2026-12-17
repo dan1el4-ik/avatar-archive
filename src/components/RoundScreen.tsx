@@ -3,7 +3,6 @@ import { formatNumber } from '../lib/date'
 import { AvatarCard } from './AvatarCard'
 import { MonthYearPicker } from './MonthYearPicker'
 import { StickyAction } from './StickyAction'
-import { ArrowRightIcon } from './icons'
 
 interface RoundScreenProps {
   avatar: AvatarRecord
@@ -15,6 +14,8 @@ interface RoundScreenProps {
   onGuess: (value: number) => void
   onAnswer: () => void
 }
+
+const pad = (value: number) => String(value).padStart(3, '0')
 
 export function RoundScreen({
   avatar,
@@ -30,36 +31,36 @@ export function RoundScreen({
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-5 pt-3">
-      <div className="flex items-center justify-between">
-        <span className="chip">
-          Раунд <span className="tabular text-tg-text">{roundNumber}</span>
-          <span className="text-tg-hint">/</span>
-          <span className="tabular">{totalRounds}</span>
-        </span>
-        <span className="tabular text-[13px] font-medium text-tg-hint">
-          <span className="text-tg-text">{formatNumber(score)}</span> очков
-        </span>
+      <div className="flex items-end justify-between">
+        <div>
+          <p className="label">Кадр</p>
+          <p className="mt-1 flex items-baseline gap-1.5 font-mono">
+            <span className="tabular text-[24px] font-bold leading-none text-accent">{pad(roundNumber)}</span>
+            <span className="tabular text-[12px] text-tg-hint">/ {pad(totalRounds)}</span>
+          </p>
+        </div>
+        <div className="text-right">
+          <p className="label">Очки</p>
+          <p className="tabular mt-1 font-mono text-[24px] font-bold leading-none">{formatNumber(score)}</p>
+        </div>
       </div>
 
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[color:var(--line)]">
-        <div
-          className="h-full rounded-full bg-amber transition-[width] duration-500 ease-out"
-          style={{ width: `${Math.max(4, progress)}%` }}
-        />
+      <div className="film-progress mt-3" aria-hidden="true">
+        <span style={{ width: `${Math.max(3, progress)}%` }} />
       </div>
 
-      <div key={avatar.id} className="animate-pop-in mt-4">
+      <div key={avatar.id} className="animate-frame-in mt-3 [@media(min-height:760px)]:mt-4">
         <AvatarCard avatar={avatar} priority />
       </div>
 
-      <div className="mt-4">
+      <div className="mt-3 [@media(min-height:760px)]:mt-4">
         <MonthYearPicker value={guess} min={bounds.min} max={bounds.max} onChange={onGuess} />
       </div>
 
       <StickyAction>
         <button type="button" className="btn btn-primary w-full" onClick={onAnswer}>
+          <span className="shutter" aria-hidden="true" />
           Ответить
-          <ArrowRightIcon className="h-4 w-4" />
         </button>
       </StickyAction>
     </main>

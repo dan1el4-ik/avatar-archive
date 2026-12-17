@@ -9,7 +9,7 @@ import { RoundScreen } from './components/RoundScreen'
 import { RoundResultScreen } from './components/RoundResultScreen'
 import { FinalScreen } from './components/FinalScreen'
 import { LeaderboardScreen } from './components/LeaderboardScreen'
-import { ArrowRightIcon, PhotoIcon, SparkIcon } from './components/icons'
+import { ArrowRightIcon, PhotoIcon } from './components/icons'
 
 export default function App() {
   const { webApp } = useTelegram()
@@ -115,6 +115,16 @@ export default function App() {
     setPhase('leaderboard')
   }
 
+  /** Кнопка «Обновить аватарки» принесла новый архив — подменяем список на месте. */
+  const handleAvatarsRefreshed = (list: AvatarRecord[]) => {
+    if (list.length === 0) return
+
+    const wasMarathon = avatars.length > 10 && selectedRounds === avatars.length
+    setAvatars(list)
+    setSelectedRounds(wasMarathon ? list.length : Math.max(1, Math.min(selectedRounds, list.length)))
+    setGuess(middleMonth(timelineBounds(list)))
+  }
+
   const currentAvatar = session[rounds.length]
   const isHeaderVisible = phase === 'start' || phase === 'final'
 
@@ -134,6 +144,7 @@ export default function App() {
           onSelectRounds={setSelectedRounds}
           onStart={handleStart}
           onOpenLeaderboard={() => openLeaderboard('start')}
+          onAvatarsRefreshed={handleAvatarsRefreshed}
         />
       ) : null}
 
@@ -182,16 +193,20 @@ function AppHeader({ count }: { count: number }) {
     <header className="mx-auto flex w-full max-w-md items-center justify-between px-5 pt-4">
       <div className="flex items-center gap-2.5">
         <div className="grid h-9 w-9 place-items-center rounded-xl border border-[color:var(--line)] bg-[color:var(--card-strong)] text-accent">
-          <SparkIcon className="h-4 w-4" />
+          <PhotoIcon className="h-4 w-4" />
         </div>
         <div className="leading-tight">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.22em]">Архив аватарок</p>
-          <p className="text-[11px] text-tg-hint">угадай дату установки</p>
+          <p className="font-display text-[10.5px] font-semibold uppercase tracking-[0.14em]">
+            Архив аватарок
+          </p>
+          <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-tg-hint">
+            фотолаборатория
+          </p>
         </div>
       </div>
       <span className="chip">
-        <PhotoIcon className="h-3.5 w-3.5" />
-        <span className="tabular">{count}</span>
+        <span className="tabular">{String(count).padStart(3, '0')}</span>
+        <span className="opacity-60">кадров</span>
       </span>
     </header>
   )
@@ -199,9 +214,16 @@ function AppHeader({ count }: { count: number }) {
 
 function LoadingScreen() {
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4 px-5 pb-16">
-      <div className="h-11 w-11 animate-spin rounded-full border-2 border-[color:var(--line)] border-t-amber" />
-      <p className="text-sm text-tg-hint">Открываю архив аватарок…</p>
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 px-5 pb-16">
+      <div className="relative h-12 w-32 overflow-hidden" aria-hidden="true">
+        <span className="absolute bottom-0 left-0 animate-gallop text-3xl leading-none">🐎</span>
+      </div>
+      <div className="h-1 w-40 overflow-hidden rounded-full bg-[color:var(--line)]">
+        <div className="h-full w-1/2 animate-pulse rounded-full bg-flash" />
+      </div>
+      <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-tg-hint">
+        Проявляю плёнку…
+      </p>
     </main>
   )
 }
@@ -210,12 +232,12 @@ function ErrorScreen({ message }: { message: string | null }) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-5 pb-14">
       <div className="surface p-5">
-        <div className="grid h-11 w-11 place-items-center rounded-2xl bg-amber/10 text-amber">
+        <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[rgba(255,106,61,0.12)] text-flash">
           <PhotoIcon className="h-5 w-5" />
         </div>
-        <h2 className="mt-4 font-display text-2xl leading-tight">Архив не загрузился</h2>
+        <h2 className="mt-4 font-display text-xl font-semibold leading-tight">Плёнка не проявилась</h2>
         <p className="mt-2 text-sm leading-relaxed text-tg-hint">{message}</p>
-        <div className="mt-4 rounded-xl border border-[color:var(--line)] bg-black/25 p-3 text-[12px] leading-relaxed text-tg-hint">
+        <div className="mt-4 rounded-xl border border-[color:var(--line)] bg-[color:var(--tg-bg)] p-3 text-[12px] leading-relaxed text-tg-hint">
           <p className="font-semibold text-tg-text">Как наполнить архив</p>
           <p className="mt-1">1. Сгенерируйте сессию: python scripts/generate_session.py</p>
           <p>2. Локально: python scripts/sync_avatars.py</p>

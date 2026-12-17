@@ -10,7 +10,7 @@ interface StickyActionProps {
  */
 export function StickyAction({ children }: StickyActionProps) {
   return (
-    <div className="sticky bottom-0 z-20 -mx-5 mt-auto px-5 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-7">
+    <div className="sticky bottom-0 z-20 -mx-5 mt-auto px-5 pb-[max(0.9rem,env(safe-area-inset-bottom))] pt-6">
       <div
         className="pointer-events-none absolute inset-0"
         style={{

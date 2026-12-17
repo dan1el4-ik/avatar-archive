@@ -41,6 +41,12 @@ export function FinalScreen({
   const percent = percentOf(total, max)
   const rank = rankFor(max > 0 ? total / max : 0)
   const shareText = useMemo(() => buildShareText(rounds), [rounds])
+  const horseVerdict =
+    percent >= 70
+      ? '🐎 Конь-проявщик горд тобой'
+      : percent >= 30
+        ? '🐎 Конь-проявщик верит в тебя'
+        : '🐎 Конь-проявщик ржёт, но поддерживает'
 
   useEffect(() => {
     return () => {
@@ -79,12 +85,12 @@ export function FinalScreen({
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-5 px-5 pb-8 pt-4">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-5 pb-8 pt-4">
       <header className="animate-fade-up">
-        <p className="label">Итог игры</p>
-        <h2 className="tabular mt-1.5 font-display text-[36px] leading-none tracking-tight">
+        <p className="label">Проявка завершена</p>
+        <h2 className="tabular mt-1.5 font-display text-[31px] font-semibold leading-none tracking-tight">
           {formatNumber(total)}
-          <span className="text-tg-hint"> / {formatNumber(max)}</span>
+          <span className="text-[18px] font-normal text-tg-hint"> / {formatNumber(max)}</span>
         </h2>
       </header>
 
@@ -98,47 +104,63 @@ export function FinalScreen({
           />
           <div className="absolute inset-[5px] grid place-items-center rounded-full bg-[color:var(--card-strong)]">
             <div className="text-center">
-              <p className="tabular font-display text-2xl leading-none">{percent}%</p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.12em] text-tg-hint">точность</p>
+              <p className="tabular font-mono text-2xl font-bold leading-none">{percent}%</p>
+              <p className="label mt-1 text-[8px] tracking-[0.16em]">точность</p>
             </div>
           </div>
         </div>
 
         <div className="min-w-0">
           <p className="text-2xl leading-none">{rank.emoji}</p>
-          <h3 className="text-balance mt-1.5 font-display text-[21px] leading-tight">{rank.title}</h3>
+          <h3 className="text-balance mt-1.5 font-display text-[17px] font-semibold leading-tight">
+            {rank.title}
+          </h3>
           <p className="mt-1.5 text-xs leading-relaxed text-tg-hint">{rank.description}</p>
         </div>
       </section>
 
+      <p className="animate-fade-in text-center font-mono text-[10px] uppercase tracking-[0.12em] text-tg-hint">
+        {horseVerdict}
+      </p>
+
       <section className="animate-fade-up [animation-delay:140ms]">
         <div className="flex items-baseline justify-between">
-          <p className="label">Все раунды</p>
-          <span className="text-[11px] text-tg-hint">{formatNumber(total)} очков</span>
+          <p className="label">Контактный лист</p>
+          <span className="font-mono text-[10px] text-tg-hint">{rounds.length} кадров</span>
         </div>
 
         <ol
-          className={`surface mt-2 divide-y divide-[color:var(--line)] overflow-hidden ${
-            rounds.length > 12 ? 'scrollbar-none max-h-[55vh] overflow-y-auto' : ''
+          className={`mt-2 grid grid-cols-3 gap-1.5 ${
+            rounds.length > 9 ? 'scrollbar-none max-h-[50vh] overflow-y-auto pr-0.5' : ''
           }`}
         >
-          {rounds.map((round) => (
-            <li key={`${round.avatar.id}-${round.guessMonthIndex}`} className="flex items-center gap-3 px-3 py-2.5">
-              <img
-                src={avatarUrl(round.avatar.filename)}
-                alt=""
-                className="h-11 w-11 shrink-0 rounded-xl border border-[color:var(--line)] object-cover"
-                loading="lazy"
-              />
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-[13px] font-semibold">
-                  {formatMonthYear(monthIndexFromISO(round.avatar.date))}
-                </p>
-                <p className="truncate text-[11px] text-tg-hint">ты: {formatMonthYear(round.guessMonthIndex)}</p>
+          {rounds.map((round, index) => (
+            <li
+              key={`${round.avatar.id}-${index}`}
+              title={`${formatMonthYear(monthIndexFromISO(round.avatar.date))} · ${formatNumber(round.points)} очков`}
+              className="overflow-hidden rounded-xl border border-[color:var(--line)] bg-[color:var(--card)]"
+            >
+              <div className="relative aspect-square bg-black">
+                <img
+                  src={avatarUrl(round.avatar.filename)}
+                  alt=""
+                  className="h-full w-full object-cover"
+                  loading="lazy"
+                />
+                <span className="absolute left-1.5 top-1.5 rounded bg-black/60 px-1 font-mono text-[9px] leading-4 text-white/85">
+                  {String(index + 1).padStart(3, '0')}
+                </span>
+                <span className="absolute right-1.5 top-1.5 text-[11px] leading-none drop-shadow">
+                  {accuracyEmoji(round.points)}
+                </span>
               </div>
-              <div className="shrink-0 text-right">
-                <p className="tabular text-[13px] font-semibold">{formatNumber(round.points)}</p>
-                <p className="text-[11px] leading-none">{accuracyEmoji(round.points)}</p>
+              <div className="flex items-center justify-between gap-1 px-1.5 py-1">
+                <span className="truncate font-mono text-[9px] text-tg-hint">
+                  {formatMonthYear(monthIndexFromISO(round.avatar.date)).toLowerCase()}
+                </span>
+                <span className="tabular shrink-0 font-mono text-[10px] font-bold">
+                  {formatNumber(round.points)}
+                </span>
               </div>
             </li>
           ))}
@@ -192,7 +214,7 @@ export function FinalScreen({
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noreferrer"
-          className="text-center text-[11px] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
+          className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
         >
           ⭐ Понравилось? Поставь звезду на GitHub
         </a>
@@ -214,7 +236,7 @@ export function FinalScreen({
             {submitState === 'sent' ? (
               <>
                 <p className="text-2xl">🏆</p>
-                <h3 className="mt-2 font-display text-xl">Результат отправлен</h3>
+                <h3 className="mt-2 font-display text-xl font-semibold">Результат отправлен</h3>
                 <p className="mt-1 text-sm text-tg-hint">
                   {position ? `Ты на ${position} месте.` : 'Ты в таблице лидеров.'}{' '}
                   Счёт {formatNumber(total)}.
@@ -241,7 +263,7 @@ export function FinalScreen({
               </>
             ) : (
               <>
-                <h3 className="font-display text-xl">Отправить результат</h3>
+                <h3 className="font-display text-xl font-semibold">Отправить результат</h3>
                 <p className="mt-1 text-sm text-tg-hint">
                   Счёт {formatNumber(total)} из {formatNumber(max)}. Имя увидят другие игроки.
                 </p>
@@ -252,7 +274,7 @@ export function FinalScreen({
                     maxLength={24}
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Например, Даня"
-                    className="w-full rounded-xl border border-[color:var(--line)] bg-black/25 px-3 py-2.5 text-[15px] text-tg-text outline-none focus:border-[color:var(--accent)]"
+                    className="w-full rounded-xl border border-[color:var(--line)] bg-[color:var(--tg-bg)] px-3 py-2.5 text-[15px] text-tg-text outline-none focus:border-[color:var(--accent)]"
                   />
                 </label>
 
@@ -262,7 +284,7 @@ export function FinalScreen({
                   </p>
                 ) : null}
                 {submitState === 'error' ? (
-                  <p className="mt-2 text-xs text-amber">
+                  <p className="mt-2 text-xs text-flash">
                     Не получилось отправить. Проверь интернет и попробуй ещё раз.
                   </p>
                 ) : null}
@@ -299,7 +321,7 @@ export function FinalScreen({
             readOnly
             value={shareText}
             onFocus={(event) => event.currentTarget.select()}
-            className="mt-2 h-28 w-full resize-none rounded-xl border border-[color:var(--line)] bg-black/30 p-2 font-mono text-[11px] leading-relaxed text-tg-text"
+            className="mt-2 h-28 w-full resize-none rounded-xl border border-[color:var(--line)] bg-[color:var(--tg-bg)] p-2 font-mono text-[11px] leading-relaxed text-tg-text"
           />
         </div>
       ) : null}

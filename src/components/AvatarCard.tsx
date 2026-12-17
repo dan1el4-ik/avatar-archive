@@ -8,7 +8,7 @@ interface AvatarCardProps {
   priority?: boolean
 }
 
-/** Карточка аватарки: фото вписано целиком, фон — размытая копия. */
+/** Кадр из архива: фото вписано целиком, фон — размытая копия, по углам метки кадрирования. */
 export function AvatarCard({ avatar, priority = false }: AvatarCardProps) {
   const src = avatarUrl(avatar.filename)
   const [loaded, setLoaded] = useState(false)
@@ -20,11 +20,11 @@ export function AvatarCard({ avatar, priority = false }: AvatarCardProps) {
   }, [src])
 
   return (
-    <figure className="relative h-[min(38vh,430px)] w-full overflow-hidden rounded-[28px] border border-white/10 bg-black/60 shadow-card [@media(min-height:760px)]:h-[min(46vh,440px)]">
+    <figure className="relative h-[min(34vh,430px)] w-full overflow-hidden rounded-[26px] border border-white/10 bg-black shadow-card [@media(min-height:760px)]:h-[min(46vh,440px)]">
       {failed ? (
         <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-tg-hint">
           <PhotoIcon className="h-8 w-8" />
-          <p className="text-sm">Фото не загрузилось</p>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em]">Кадр не проявился</p>
         </div>
       ) : (
         <>
@@ -32,7 +32,7 @@ export function AvatarCard({ avatar, priority = false }: AvatarCardProps) {
             src={src}
             alt=""
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-2xl saturate-150"
+            className="absolute inset-0 h-full w-full scale-125 object-cover opacity-35 blur-3xl saturate-150"
           />
           <img
             src={src}
@@ -41,15 +41,22 @@ export function AvatarCard({ avatar, priority = false }: AvatarCardProps) {
             decoding="async"
             onLoad={() => setLoaded(true)}
             onError={() => setFailed(true)}
-            className={`relative z-10 h-full w-full object-contain p-1 transition-all duration-700 ease-out ${
-              loaded ? 'scale-100 opacity-100 blur-0' : 'scale-[0.98] opacity-0 blur-md'
+            className={`relative z-10 h-full w-full object-contain p-1.5 ${
+              loaded ? 'animate-develop' : 'opacity-0'
             }`}
           />
         </>
       )}
 
-      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/45 via-transparent to-black/10" />
-      <div className="pointer-events-none absolute inset-0 z-30 rounded-[28px] ring-1 ring-inset ring-white/10" />
+      <div className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+
+      {/* метки кадрирования как в видоискателе */}
+      <span className="pointer-events-none absolute left-2.5 top-2.5 z-30 h-4 w-4 border-l-2 border-t-2 border-[color:var(--accent)] opacity-80" />
+      <span className="pointer-events-none absolute right-2.5 top-2.5 z-30 h-4 w-4 border-r-2 border-t-2 border-[color:var(--accent)] opacity-80" />
+      <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-30 h-4 w-4 border-b-2 border-l-2 border-[color:var(--accent)] opacity-80" />
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 z-30 h-4 w-4 border-b-2 border-r-2 border-[color:var(--accent)] opacity-80" />
+
+      <span className="pointer-events-none absolute inset-0 z-30 rounded-[26px] ring-1 ring-inset ring-white/10" />
     </figure>
   )
 }

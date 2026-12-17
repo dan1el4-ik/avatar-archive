@@ -14,6 +14,9 @@ avatar sync via GitHub Actions, optional Redis leaderboard, one-click deploy on 
 аватарки из Telegram, а гость угадывает **месяц и год**, когда каждая появилась в профиле.
 1000 очков за точное попадание, плавное затухание за промах, общий лидерборд и юмористические ранги.
 
+Оформление — **«Проявка»**: тёмная фотолаборатория, плёночные кадры, оранжевые LED-даты
+и конь-проявщик 🐎. Шрифты (Unbounded, Onest, JetBrains Mono) лежат прямо в проекте.
+
 <p align="center">
   <img src="docs/screenshots/start.png" width="260" alt="Стартовый экран" />
   <img src="docs/screenshots/round.png" width="260" alt="Экран раунда" />
@@ -33,6 +36,7 @@ avatar sync via GitHub Actions, optional Redis leaderboard, one-click deploy on 
 - 🌗 **Тема Telegram** — цвета берутся из `themeParams`, для браузера есть тёмная тема.
 - 📱 **Mobile-first** и поддержка Telegram Mini App (`ready`, `expand`, haptics).
 - 🤖 **Автообновление аватарок**: GitHub Actions раз в сутки синхронизирует профиль.
+- 🔄 **Кнопка «Обновить аватарки»** прямо в игре запускает синхронизацию вручную.
 - 🚀 **Деплой в один клик** на Vercel.
 
 ## Как это работает
@@ -118,6 +122,19 @@ Workflow `.github/workflows/update_avatars.yml` запускается кажд�
 | `TG_STRING_SESSION` | результат `scripts/generate_session.py` |
 
 `.env` и `*.session` в репозиторий не попадают, секреты живут только в GitHub.
+
+## Обновление по кнопке
+
+На стартовом экране есть ссылка «Обновить аватарки из Telegram». Она вызывает
+`POST /api/refresh-avatars`: функция запускает workflow `update_avatars.yml`, а страница ждёт,
+пока в `avatars.json` появятся новые кадры, и сама обновляет счётчики.
+
+Чтобы кнопка работала, добавь в Vercel (Production) переменную `GITHUB_ACTIONS_TOKEN` —
+токен GitHub с доступом **Actions: read & write** к репозиторию (fine-grained PAT
+или токен GitHub CLI). Необязательная `GITHUB_REPO` переопределяет репозиторий
+(по умолчанию `dan1el44/tgpfpgame`). Запуски ограничены одним разом в минуту через Redis.
+
+Без токена кнопка остаётся на месте и честно сообщает «Обновление пока не подключено».
 
 ## Лидерборд
 

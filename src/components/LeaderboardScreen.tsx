@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { LeaderboardEntry } from '../lib/leaderboard'
 import { fetchLeaderboard, getPlayerId } from '../lib/leaderboard'
-import { formatNumber } from '../lib/date'
-import { roundsLabel } from '../lib/date'
+import { formatNumber, roundsLabel } from '../lib/date'
 import { ArrowRightIcon, ReplayIcon } from './icons'
 
 interface LeaderboardScreenProps {
@@ -37,10 +36,12 @@ export function LeaderboardScreen({ onBack }: LeaderboardScreenProps) {
 
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col gap-4 px-5 pb-6 pt-4">
-      <header className="animate-fade-up flex items-center justify-between">
+      <header className="animate-fade-up flex items-start justify-between gap-3">
         <div>
-          <p className="label">Игроки</p>
-          <h2 className="mt-1 font-display text-[28px] leading-none tracking-tight">Топ игроков</h2>
+          <p className="label">Журнал проявки</p>
+          <h2 className="mt-1.5 font-display text-[24px] font-semibold leading-none tracking-tight">
+            Топ игроков
+          </h2>
         </div>
         <button type="button" className="btn btn-secondary min-h-0 px-4 py-2 text-sm" onClick={onBack}>
           Назад
@@ -49,18 +50,18 @@ export function LeaderboardScreen({ onBack }: LeaderboardScreenProps) {
 
       {state.kind === 'loading' ? (
         <div className="surface flex items-center justify-center gap-3 p-8 text-sm text-tg-hint">
-          <span className="h-5 w-5 animate-spin rounded-full border-2 border-[color:var(--line)] border-t-amber" />
-          Загружаю результаты…
+          <span className="h-5 w-5 animate-spin rounded-full border-2 border-[color:var(--line)] border-t-[color:var(--accent)]" />
+          Проявляю таблицу…
         </div>
       ) : null}
 
       {state.kind === 'disabled' ? (
         <div className="surface p-5">
           <p className="text-2xl">🏆</p>
-          <h3 className="mt-2 font-display text-xl">Рейтинг ещё не подключён</h3>
+          <h3 className="mt-2 font-display text-lg font-semibold">Рейтинг ещё не подключён</h3>
           <p className="mt-2 text-sm leading-relaxed text-tg-hint">
-            Игра работает и считает очки, но общая таблица появится после подключения
-            хранилища на сервере. Это делается один раз и не влияет на саму игру.
+            Игра работает и считает очки, но общая таблица появится после подключения хранилища
+            на сервере. Это делается один раз и не влияет на саму игру.
           </p>
         </div>
       ) : null}
@@ -68,7 +69,7 @@ export function LeaderboardScreen({ onBack }: LeaderboardScreenProps) {
       {state.kind === 'error' ? (
         <div className="surface p-5">
           <p className="text-2xl">📡</p>
-          <h3 className="mt-2 font-display text-xl">Не удалось загрузить</h3>
+          <h3 className="mt-2 font-display text-lg font-semibold">Не удалось загрузить</h3>
           <p className="mt-2 text-sm leading-relaxed text-tg-hint">
             Проверьте интернет и попробуйте ещё раз.
           </p>
@@ -83,7 +84,7 @@ export function LeaderboardScreen({ onBack }: LeaderboardScreenProps) {
         state.entries.length === 0 ? (
           <div className="surface p-5 text-center">
             <p className="text-2xl">🥇</p>
-            <h3 className="mt-2 font-display text-xl">Пока пусто</h3>
+            <h3 className="mt-2 font-display text-lg font-semibold">Пока пусто</h3>
             <p className="mt-2 text-sm text-tg-hint">
               Сыграй партию и отправь результат — будешь первым.
             </p>
@@ -95,23 +96,23 @@ export function LeaderboardScreen({ onBack }: LeaderboardScreenProps) {
               return (
                 <li
                   key={entry.id}
-                  className={`flex items-center gap-3 px-3 py-3 ${isMe ? 'bg-amber/10' : ''}`}
+                  className={`flex items-center gap-3 px-3 py-3 ${isMe ? 'bg-[rgba(255,106,61,0.12)]' : ''}`}
                 >
                   <span
-                    className={`tabular w-6 shrink-0 text-center text-sm font-semibold ${
-                      entry.rank === 1 ? 'text-accent' : 'text-tg-hint'
+                    className={`tabular w-7 shrink-0 text-center font-mono text-sm font-bold ${
+                      entry.rank <= 3 ? 'text-accent' : 'text-tg-hint'
                     }`}
                   >
-                    {entry.rank}
+                    {String(entry.rank).padStart(2, '0')}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{entry.name}</p>
-                    <p className="truncate text-[11px] text-tg-hint">
+                    <p className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-tg-hint">
                       {entry.rounds > 0 ? roundsLabel(entry.rounds) : 'игра'}
                       {entry.date ? ` · ${entry.date}` : ''}
                     </p>
                   </div>
-                  <span className="tabular shrink-0 text-sm font-semibold">
+                  <span className="tabular shrink-0 font-mono text-sm font-bold">
                     {formatNumber(entry.score)}
                   </span>
                 </li>

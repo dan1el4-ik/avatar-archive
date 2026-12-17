@@ -19,7 +19,8 @@ interface MonthYearPickerProps {
 type RangeStyle = CSSProperties & { '--range-progress': string }
 
 /**
- * Таймлайн с шагом в один месяц + синхронизированные селекторы месяца и года.
+ * Таймлайн-«транспортер плёнки» с шагом в один месяц
+ * + синхронизированные селекторы месяца и года.
  * Значение — индекс месяца (`год * 12 + месяц - 1`).
  */
 export function MonthYearPicker({ value, min, max, onChange, disabled = false }: MonthYearPickerProps) {
@@ -58,12 +59,15 @@ export function MonthYearPicker({ value, min, max, onChange, disabled = false }:
     <section className="surface p-4" aria-label="Выбор месяца и года">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="label">Твой ответ</p>
-          <p className="mt-1 whitespace-nowrap font-display text-[clamp(1.4rem,7.2vw,2rem)] leading-none tracking-tight">
+          <p className="label flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 animate-rec-blink rounded-full bg-flash" aria-hidden="true" />
+            Твой ответ
+          </p>
+          <p className="led mt-2 whitespace-nowrap font-mono text-[clamp(1.45rem,7vw,2rem)] font-bold leading-none tracking-tight">
             {formatMonthYear(safeValue)}
           </p>
         </div>
-        <span className="chip mt-0.5 shrink-0 whitespace-nowrap text-[9px] leading-none">
+        <span className="chip mt-0.5 shrink-0 text-[9px] leading-none">
           {formatMonthShort(min)} — {formatMonthShort(max)}
         </span>
       </div>
@@ -82,7 +86,7 @@ export function MonthYearPicker({ value, min, max, onChange, disabled = false }:
         aria-valuetext={formatMonthYear(safeValue)}
       />
 
-      <div className="tabular flex justify-between text-[11px] font-medium text-tg-hint">
+      <div className="mono flex justify-between text-[10px] font-medium uppercase tracking-[0.12em] text-tg-hint">
         <span>{formatMonthShort(min)}</span>
         {span > 18 ? (
           <span className="hidden sm:inline">{formatMonthShort(Math.round((min + max) / 2))}</span>

@@ -13,7 +13,7 @@ export function SupportLink() {
         event.preventDefault()
         openExternal(DONATE_URL)
       }}
-      className="text-center text-[11px] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
+      className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-tg-hint underline decoration-dotted underline-offset-4 transition hover:text-tg-text"
     >
       ☕ Поддержать проект
     </a>

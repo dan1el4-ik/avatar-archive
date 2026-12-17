@@ -3,36 +3,39 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/*  Палитра: значения по умолчанию (тёмная тема для обычных браузеров)  */
-/*  В Telegram переменные перезаписываются из themeParams.             */
+/*  «ПРОЯВКА» — палитра тёмной фотолаборатории                         */
+/*  Значения по умолчанию — для обычных браузеров.                     */
+/*  В Telegram базовые цвета перезаписываются из themeParams.          */
 /* ------------------------------------------------------------------ */
 :root {
-  --tg-bg: #08080c;
-  --tg-text: #f6f2e9;
-  --tg-hint: #9a938a;
-  --tg-link: #f5b544;
-  --tg-button: #f5b544;
-  --tg-button-text: #1a1305;
+  --tg-bg: #0b0c0f;
+  --tg-text: #f4efe4;
+  --tg-hint: #9a9285;
+  --tg-link: #ff8a5c;
+  --tg-button: #ff6a3d;
+  --tg-button-text: #1b0a04;
 
-  --accent: #f5b544;
-  --accent-text: #f5b544;
-  --accent-strong: #ffcf72;
-  --accent-ink: #1a1305;
+  /* «апельсиновый проявитель» и «кислотный лайм» */
+  --accent: #ff6a3d;
+  --accent-text: #ff8a5c;
+  --accent-2: #d4ff4f;
+  --accent-ink: #1b0a04;
+  --accent-soft: rgba(255, 106, 61, 0.12);
 
-  --card: color-mix(in srgb, var(--tg-text) 7%, var(--tg-bg));
-  --card-strong: color-mix(in srgb, var(--tg-text) 11%, var(--tg-bg));
+  --card: color-mix(in srgb, var(--tg-text) 5%, var(--tg-bg));
+  --card-strong: color-mix(in srgb, var(--tg-text) 9%, var(--tg-bg));
   --line: color-mix(in srgb, var(--tg-text) 13%, transparent);
-  --line-strong: color-mix(in srgb, var(--tg-text) 22%, transparent);
-  --shadow-color: rgba(0, 0, 0, 0.55);
+  --line-strong: color-mix(in srgb, var(--tg-text) 24%, transparent);
 
   color-scheme: dark;
 }
 
 html[data-telegram-scheme='light'] {
   color-scheme: light;
-  --shadow-color: rgba(40, 30, 10, 0.18);
-  --accent: #c9821c;
-  --accent-text: #8a5a12;
+  --accent: #e04a1b;
+  --accent-text: #c63f14;
+  --accent-2: #557600;
+  --accent-soft: rgba(224, 74, 27, 0.1);
 }
 
 @layer base {
@@ -48,16 +51,29 @@ html[data-telegram-scheme='light'] {
 
   body {
     @apply bg-tg-bg font-sans text-tg-text antialiased;
+    /* свет «безопасного фонаря» в углу и холодный блик с другой стороны */
     background-image:
-      radial-gradient(90rem 50rem at 12% -12%, rgba(245, 181, 68, 0.16), transparent 60%),
-      radial-gradient(70rem 45rem at 92% 4%, rgba(120, 96, 255, 0.12), transparent 62%),
-      radial-gradient(60rem 40rem at 50% 112%, rgba(245, 181, 68, 0.08), transparent 65%);
+      radial-gradient(70rem 46rem at 88% -12%, rgba(255, 106, 61, 0.22), transparent 62%),
+      radial-gradient(52rem 40rem at -8% 22%, rgba(212, 255, 79, 0.06), transparent 60%),
+      radial-gradient(56rem 42rem at 50% 118%, rgba(255, 106, 61, 0.09), transparent 66%);
     background-attachment: fixed;
     overscroll-behavior-y: none;
   }
 
+  /* Плёночное зерно поверх всего — очень деликатное */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
   ::selection {
-    background: rgba(245, 181, 68, 0.28);
+    background: rgba(255, 106, 61, 0.35);
   }
 
   :focus-visible {
@@ -78,26 +94,27 @@ html[data-telegram-scheme='light'] {
 @layer components {
   .surface {
     border: 1px solid var(--line);
-    border-radius: 1.5rem;
+    border-radius: 1.4rem;
     background-color: var(--card);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
   }
 
   .surface-strong {
     border: 1px solid var(--line);
-    border-radius: 1.5rem;
+    border-radius: 1.4rem;
     background-color: var(--card-strong);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(14px);
   }
 
+  /* ------------------------------------------------ кнопки */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 3.25rem;
-    padding: 0.85rem 1.25rem;
-    border-radius: 1rem;
+    gap: 0.65rem;
+    min-height: 3.35rem;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
     font-size: 0.95rem;
     font-weight: 650;
     letter-spacing: 0.01em;
@@ -119,14 +136,14 @@ html[data-telegram-scheme='light'] {
 
   .btn-primary {
     color: var(--accent-ink);
-    background-image: linear-gradient(160deg, #ffd57f 0%, #f3ae33 55%, #e79a1c 100%);
+    background-image: linear-gradient(180deg, #ff8a5c 0%, #ff6a3d 55%, #ee5327 100%);
     box-shadow:
-      0 18px 38px -18px rgba(245, 181, 68, 0.85),
-      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      0 18px 44px -16px rgba(255, 106, 61, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35);
   }
 
   .btn-primary:hover {
-    filter: brightness(1.04);
+    filter: brightness(1.06);
   }
 
   .btn-secondary {
@@ -136,7 +153,7 @@ html[data-telegram-scheme='light'] {
   }
 
   .btn-secondary:hover {
-    background-color: color-mix(in srgb, var(--tg-text) 15%, var(--tg-bg));
+    background-color: color-mix(in srgb, var(--tg-text) 14%, var(--tg-bg));
   }
 
   .btn-quiet {
@@ -144,29 +161,110 @@ html[data-telegram-scheme='light'] {
     background: transparent;
   }
 
+  .btn-quiet:hover {
+    color: var(--tg-text);
+  }
+
+  /* значок спуска затвора */
+  .shutter {
+    display: inline-block;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    border-radius: 999px;
+    border: 2px solid currentColor;
+    background: radial-gradient(circle at center, currentColor 0 34%, transparent 36%);
+    opacity: 0.9;
+  }
+
+  /* ------------------------------------------------ подписи и метки */
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.35rem 0.7rem;
+    gap: 0.45rem;
+    padding: 0.38rem 0.7rem;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background-color: color-mix(in srgb, var(--tg-text) 6%, transparent);
-    font-size: 0.72rem;
+    background-color: color-mix(in srgb, var(--tg-text) 4%, transparent);
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.65rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--tg-hint);
+    white-space: nowrap;
   }
 
   .label {
-    font-size: 0.7rem;
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--tg-hint);
   }
 
+  .mono {
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  /* LED-табло: дата как штамп старой камеры */
+  .led {
+    color: var(--accent-text);
+    text-shadow: 0 0 18px rgba(255, 106, 61, 0.4);
+  }
+
+  /* Штамп с очками */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--accent);
+    border-radius: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    color: var(--accent-text);
+    background-color: var(--accent-soft);
+    font-family: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    transform: rotate(-3deg);
+    white-space: nowrap;
+  }
+
+  /* Вариант ответа (длина сессии) */
+  .option {
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    background-color: var(--card);
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      box-shadow 180ms ease,
+      transform 140ms ease;
+  }
+
+  .option:hover {
+    border-color: var(--line-strong);
+  }
+
+  .option:active {
+    transform: scale(0.985);
+  }
+
+  .option[aria-pressed='true'] {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    box-shadow:
+      0 0 0 1px var(--accent),
+      0 14px 34px -18px rgba(255, 106, 61, 0.65);
+  }
+
+  .option:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+  }
+
+  /* Выпадающие списки «месяц / год» */
   .select {
     appearance: none;
     width: 100%;
@@ -174,10 +272,11 @@ html[data-telegram-scheme='light'] {
     border: 1px solid var(--line);
     background-color: var(--card-strong);
     color: var(--tg-text);
-    padding: 0.8rem 2.1rem 0.8rem 0.95rem;
+    padding: 0.78rem 2.1rem 0.78rem 0.95rem;
+    font-family: 'Onest Variable', 'Onest', system-ui, sans-serif;
     font-size: 0.95rem;
     font-weight: 600;
-    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a938a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9285' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1rem;
@@ -187,14 +286,34 @@ html[data-telegram-scheme='light'] {
     border-color: var(--accent);
     outline: none;
   }
+
+  /* Полоса прогресса как перфорация киноплёнки */
+  .film-progress {
+    position: relative;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--tg-text) 8%, transparent);
+  }
+
+  .film-progress > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: linear-gradient(90deg, #ff8a5c, #ff6a3d);
+    transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .film-progress::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.6;
+    background-image: repeating-linear-gradient(90deg, transparent 0 7px, var(--tg-bg) 7px 11px);
+  }
 }
 
 @layer utilities {
-  .noise {
-    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 0.5px, transparent 0.5px);
-    background-size: 3px 3px;
-  }
-
   .text-balance {
     text-wrap: balance;
   }
@@ -202,10 +321,14 @@ html[data-telegram-scheme='light'] {
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+}
 
-  .safe-bottom {
-    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
-  }
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /* ------------------------------------------------------------------ */
@@ -222,7 +345,7 @@ html[data-telegram-scheme='light'] {
 }
 
 .range::-webkit-slider-runnable-track {
-  height: 0.65rem;
+  height: 0.55rem;
   border-radius: 999px;
   background: linear-gradient(
     to right,
@@ -236,15 +359,15 @@ html[data-telegram-scheme='light'] {
 .range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin-top: -0.55rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-top: -0.575rem;
   border-radius: 999px;
-  background: #fffaf0;
+  background: #fff6e9;
   border: 3px solid var(--accent);
   box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.45),
-    0 0 0 6px rgba(245, 181, 68, 0.14);
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    0 0 0 6px rgba(255, 106, 61, 0.16);
   transition: transform 120ms ease;
 }
 
@@ -253,65 +376,33 @@ html[data-telegram-scheme='light'] {
 }
 
 .range::-moz-range-track {
-  height: 0.65rem;
+  height: 0.55rem;
   border-radius: 999px;
   background: color-mix(in srgb, var(--tg-text) 14%, transparent);
 }
 
 .range::-moz-range-progress {
-  height: 0.65rem;
+  height: 0.55rem;
   border-radius: 999px;
   background: var(--accent);
 }
 
 .range::-moz-range-thumb {
-  width: 1.6rem;
-  height: 1.6rem;
+  width: 1.55rem;
+  height: 1.55rem;
   border-radius: 999px;
-  background: #fffaf0;
+  background: #fff6e9;
   border: 3px solid var(--accent);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
 }
 
 .range:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 8px rgba(245, 181, 68, 0.28);
+  box-shadow: 0 0 0 8px rgba(255, 106, 61, 0.28);
 }
 
 /* ------------------------------------------------------------------ */
-/*  Мелкие анимации                                                   */
+/*  Уважение к reduce-motion                                           */
 /* ------------------------------------------------------------------ */
-@keyframes score-rise {
-  0% {
-    opacity: 0;
-    transform: translateY(10px) scale(0.94);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes sheen {
-  0% {
-    transform: translateX(-130%) skewX(-12deg);
-  }
-  100% {
-    transform: translateX(230%) skewX(-12deg);
-  }
-}
-
-.score-rise {
-  animation: score-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.scrollbar-none {
-  scrollbar-width: none;
-}
-
-.scrollbar-none::-webkit-scrollbar {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
