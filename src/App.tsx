@@ -3,6 +3,7 @@ import type { AvatarRecord, GamePhase, RoundResult } from './types'
 import { loadAvatars, middleMonth, pickSession, timelineBounds } from './lib/avatars'
 import { scoreForGuess, totalScore } from './lib/score'
 import { hapticImpact, hapticNotification } from './lib/telegram'
+import { saveRefreshKeyFromLocation } from './lib/refresh'
 import { useTelegram } from './hooks/useTelegram'
 import { StartScreen } from './components/StartScreen'
 import { RoundScreen } from './components/RoundScreen'
@@ -25,6 +26,10 @@ export default function App() {
   const [leaderboardFrom, setLeaderboardFrom] = useState<'start' | 'final'>('start')
 
   const bounds = useMemo(() => timelineBounds(avatars), [avatars])
+
+  useEffect(() => {
+    saveRefreshKeyFromLocation()
+  }, [])
 
   useEffect(() => {
     const controller = new AbortController()

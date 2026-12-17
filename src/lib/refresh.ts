@@ -3,13 +3,42 @@ import { loadAvatars } from './avatars'
 
 const BASE = import.meta.env.BASE_URL || '/'
 const API_BASE = `${BASE.endsWith('/') ? BASE : `${BASE}/`}api`
+const REFRESH_KEY_STORAGE = 'avatar-archive:refresh-key'
 
 export type RefreshOutcome =
   | { status: 'updated'; avatars: AvatarRecord[] }
   | { status: 'unchanged' }
   | { status: 'cooldown'; retryAfter: number }
   | { status: 'disabled' }
+  | { status: 'unauthorized' }
   | { status: 'error' }
+
+/** Ключ владельца для кнопки обновления (хранится только в этом браузере). */
+export function getRefreshKey(): string {
+  try {
+    return localStorage.getItem(REFRESH_KEY_STORAGE) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Владелец открывает сайт один раз со ссылкой вида `…/#refresh=КЛЮЧ` —
+ * ключ запоминается в браузере, а хвост с ключом убирается из адресной строки.
+ */
+export function saveRefreshKeyFromLocation(): void {
+  try {
+    if (typeof window === 'undefined') return
+    const hash = window.location.hash.replace(/^#/, '')
+    if (!hash) return
+    const key = (new URLSearchParams(hash).get('refresh') ?? '').trim()
+    if (!key) return
+    localStorage.setItem(REFRESH_KEY_STORAGE, key)
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+  } catch {
+    /* приватный режим — не критично */
+  }
+}
 
 function fingerprint(list: AvatarRecord[]): string {
   return list.map((item) => `${item.id}:${item.date}`).join('|')
@@ -32,11 +61,13 @@ export async function requestAvatarRefresh(current: AvatarRecord[]): Promise<Ref
   try {
     response = await fetch(`${API_BASE}/refresh-avatars`, {
       method: 'POST',
-      headers: { Accept: 'application/json' },
+      headers: { Accept: 'application/json', 'X-Refresh-Key': getRefreshKey() },
     })
   } catch {
     return { status: 'error' }
   }
+
+  if (response.status === 401) return { status: 'unauthorized' }
 
   if (response.status === 503) {
     let code = ''

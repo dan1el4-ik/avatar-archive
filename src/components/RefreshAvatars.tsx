@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { AvatarRecord } from '../types'
-import { requestAvatarRefresh } from '../lib/refresh'
+import { getRefreshKey, requestAvatarRefresh } from '../lib/refresh'
 import { RefreshIcon } from './icons'
 
 interface RefreshAvatarsProps {
@@ -16,6 +16,8 @@ type State =
 /** Кнопка «Обновить аватарки»: просит GitHub-робота проверить Telegram и ждёт новые кадры. */
 export function RefreshAvatars({ avatars, onRefreshed }: RefreshAvatarsProps) {
   const [state, setState] = useState<State>({ kind: 'idle' })
+  // Кнопку видит только владелец: ключ попадает в браузер по ссылке …/#refresh=КЛЮЧ.
+  const [hasKey] = useState(() => Boolean(getRefreshKey()))
 
   const handleClick = async () => {
     if (state.kind === 'busy') return
@@ -45,6 +47,13 @@ export function RefreshAvatars({ avatars, onRefreshed }: RefreshAvatarsProps) {
       case 'disabled':
         setState({ kind: 'message', tone: 'muted', text: 'Обновление пока не подключено' })
         break
+      case 'unauthorized':
+        setState({
+          kind: 'message',
+          tone: 'warn',
+          text: 'Ключ не подошёл — открой ссылку владельца ещё раз',
+        })
+        break
       default:
         setState({ kind: 'message', tone: 'warn', text: 'Не получилось обновить — попробуй позже' })
     }
@@ -64,6 +73,8 @@ export function RefreshAvatars({ avatars, onRefreshed }: RefreshAvatarsProps) {
       : state.kind === 'message' && state.tone === 'warn'
         ? 'text-flash'
         : 'text-tg-hint hover:text-tg-text'
+
+  if (!hasKey) return null
 
   return (
     <div className="-mt-0.5 flex justify-center">

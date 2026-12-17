@@ -1,4 +1,5 @@
 import { leaderboardEnabled, redisCommand, sendJson } from './_store.js'
+import { timingSafeEqual } from 'node:crypto'
 
 /**
  * Кнопка «Обновить аватарки» на сайте.
@@ -11,9 +12,11 @@ import { leaderboardEnabled, redisCommand, sendJson } from './_store.js'
  * Защита от спама:
  *   • глобальный кулдаун 5 минут (Redis SET NX EX) — кнопку не получится дёргать чаще;
  *   • без Redis кнопка не работает вовсе (fail-closed), чтобы не остаться без ограничителя;
- *   • если workflow уже выполняется, новый запуск не создаётся.
+ *   • если workflow уже выполняется, новый запуск не создаётся;
+ *   • запуск разрешён только владельцу: заголовок X-Refresh-Key должен совпасть с REFRESH_SECRET.
  */
 const GITHUB_TOKEN = process.env.GITHUB_ACTIONS_TOKEN || ''
+const REFRESH_SECRET = process.env.REFRESH_SECRET || ''
 const GITHUB_REPO = process.env.GITHUB_REPO || 'dan1el44/tgpfpgame'
 const WORKFLOW_FILE = 'update_avatars.yml'
 const COOLDOWN_SECONDS = 300
@@ -49,13 +52,26 @@ async function isWorkflowRunning() {
   }
 }
 
+function hasValidKey(request) {
+  if (!REFRESH_SECRET) return false
+  const provided = String(request.headers['x-refresh-key'] ?? '')
+  if (!provided) return false
+  const a = Buffer.from(provided)
+  const b = Buffer.from(REFRESH_SECRET)
+  return a.length === b.length && timingSafeEqual(a, b)
+}
+
 export default async function handler(request, response) {
   if (request.method !== 'POST') {
     return sendJson(response, 405, { error: 'method_not_allowed' })
   }
 
-  if (!GITHUB_TOKEN) {
+  if (!GITHUB_TOKEN || !REFRESH_SECRET) {
     return sendJson(response, 503, { error: 'refresh_disabled' })
+  }
+
+  if (!hasValidKey(request)) {
+    return sendJson(response, 401, { error: 'unauthorized' })
   }
 
   if (!leaderboardEnabled) {

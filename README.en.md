@@ -119,19 +119,26 @@ Add these in **Settings → Secrets and variables → Actions**:
 
 `.env` and `*.session` are never committed; secrets live only in GitHub.
 
-## Refresh button
+## Refresh button (owner only)
 
-The start screen has a “Refresh avatars from Telegram” link. It calls
-`POST /api/refresh-avatars`: the function dispatches `update_avatars.yml`, and the page waits for
-new frames to appear in `avatars.json`, then updates the counters in place.
+The owner opens the site once with a link like `https://…/#refresh=KEY`: the key is stored in
+the browser, the hash is removed from the address bar, and a “⟳ Refresh avatars from Telegram”
+link appears on the start screen. Regular visitors do not see the button.
 
-For the button to work, add a Vercel (Production) env variable `GITHUB_ACTIONS_TOKEN` — a GitHub
-token with **Actions: read & write** access to the repository (fine-grained PAT or GitHub CLI
-token). Optional `GITHUB_REPO` overrides the repository (default `dan1el44/tgpfpgame`).
-Runs are limited to one per 5 minutes via Redis (and disabled without Redis); if the robot is
-already running, no second run is created.
+The button sends `POST /api/refresh-avatars` with the `X-Refresh-Key` header. The function
+dispatches `update_avatars.yml`; the page waits for new frames in `avatars.json` and updates
+the counters in place.
 
-Without the token the button stays on screen and honestly says “Обновление пока не подключено”.
+Vercel (Production) environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `GITHUB_ACTIONS_TOKEN` | GitHub token with Actions: read & write (fine-grained PAT or `gh auth token`) |
+| `REFRESH_SECRET` | random owner key; also the `#refresh=…` part of the owner link |
+| `GITHUB_REPO` | optional, defaults to `dan1el44/tgpfpgame` |
+
+Spam protection: wrong/missing key → `401`; a global 5-minute cooldown via Redis; disabled
+without Redis; no second run while the robot is already working.
 
 ## Leaderboard
 
