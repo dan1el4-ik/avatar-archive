@@ -38,7 +38,17 @@ export async function requestAvatarRefresh(current: AvatarRecord[]): Promise<Ref
     return { status: 'error' }
   }
 
-  if (response.status === 503) return { status: 'disabled' }
+  if (response.status === 503) {
+    let code = ''
+    try {
+      const data: unknown = await response.json()
+      code = String((data as { error?: unknown } | null)?.error ?? '')
+    } catch {
+      /* тело ответа может быть пустым */
+    }
+    // rate_limit_unavailable — временная беда с Redis, а не «кнопка не настроена».
+    return code === 'rate_limit_unavailable' ? { status: 'error' } : { status: 'disabled' }
+  }
 
   if (response.status === 429) {
     let retryAfter = 60

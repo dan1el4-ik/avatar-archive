@@ -128,7 +128,8 @@ new frames to appear in `avatars.json`, then updates the counters in place.
 For the button to work, add a Vercel (Production) env variable `GITHUB_ACTIONS_TOKEN` — a GitHub
 token with **Actions: read & write** access to the repository (fine-grained PAT or GitHub CLI
 token). Optional `GITHUB_REPO` overrides the repository (default `dan1el44/tgpfpgame`).
-Runs are limited to one per minute via Redis.
+Runs are limited to one per 5 minutes via Redis (and disabled without Redis); if the robot is
+already running, no second run is created.
 
 Without the token the button stays on screen and honestly says “Обновление пока не подключено”.
 
